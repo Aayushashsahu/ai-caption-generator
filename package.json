@@ -1,0 +1,13 @@
+{
+  "name": "ai-caption-generator",
+  "version": "1.0.0",
+  "description": "AI tool to generate engaging Instagram reel captions using LLMs",
+  "main": "app.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "devDependencies": {
+    "jest": "^30.0.0"
+  },
+  "license": "ISC"
+}

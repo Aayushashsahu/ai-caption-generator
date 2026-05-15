@@ -1084,6 +1084,12 @@ class App {
 // Initialize
 // ============================================
 
-document.addEventListener('DOMContentLoaded', () => {
-    new App();
-});
+if (typeof document !== 'undefined') {
+    document.addEventListener('DOMContentLoaded', () => {
+        new App();
+    });
+}
+
+if (typeof module !== 'undefined') {
+    module.exports = { CaptionEngine };
+}
