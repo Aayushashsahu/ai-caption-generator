@@ -2,6 +2,12 @@
    ReelCraft AI — Caption Generation Engine
    ============================================ */
 
+const STORAGE_KEYS = {
+    HISTORY: 'reelcraft_history',
+    THEME: 'reelcraft_theme',
+    SAVED: 'reelcraft_saved'
+};
+
 // ============================================
 // Caption Data & Templates
 // ============================================
@@ -599,19 +605,19 @@ class CaptionEngine {
     // History management
     loadHistory() {
         try {
-            return JSON.parse(localStorage.getItem('reelcraft_history') || '[]');
+            return JSON.parse(localStorage.getItem(STORAGE_KEYS.HISTORY) || '[]');
         } catch { return []; }
     }
 
     saveToHistory(entry) {
         this.history.unshift(entry);
         if (this.history.length > 50) this.history = this.history.slice(0, 50);
-        localStorage.setItem('reelcraft_history', JSON.stringify(this.history));
+        localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(this.history));
     }
 
     clearHistory() {
         this.history = [];
-        localStorage.removeItem('reelcraft_history');
+        localStorage.removeItem(STORAGE_KEYS.HISTORY);
     }
 }
 
@@ -993,11 +999,11 @@ class App {
         const current = document.documentElement.getAttribute('data-theme');
         const next = current === 'light' ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', next);
-        localStorage.setItem('reelcraft_theme', next);
+        localStorage.setItem(STORAGE_KEYS.THEME, next);
     }
 
     loadTheme() {
-        const saved = localStorage.getItem('reelcraft_theme') || 'dark';
+        const saved = localStorage.getItem(STORAGE_KEYS.THEME) || 'dark';
         if (saved === 'light') {
             document.documentElement.setAttribute('data-theme', 'light');
         }
@@ -1022,18 +1028,18 @@ class App {
     }
 
     isSaved(id) {
-        const saved = JSON.parse(localStorage.getItem('reelcraft_saved') || '[]');
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.SAVED) || '[]');
         return saved.includes(id);
     }
 
     toggleSave(id) {
-        let saved = JSON.parse(localStorage.getItem('reelcraft_saved') || '[]');
+        let saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.SAVED) || '[]');
         if (saved.includes(id)) {
             saved = saved.filter(s => s !== id);
         } else {
             saved.push(id);
         }
-        localStorage.setItem('reelcraft_saved', JSON.stringify(saved));
+        localStorage.setItem(STORAGE_KEYS.SAVED, JSON.stringify(saved));
     }
 
     showToast(message) {
