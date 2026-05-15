@@ -1007,17 +1007,9 @@ class App {
         try {
             await navigator.clipboard.writeText(text);
             this.showToast('Copied to clipboard! 📋');
-        } catch {
-            // Fallback
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.style.position = 'fixed';
-            ta.style.left = '-9999px';
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-            this.showToast('Copied to clipboard! 📋');
+        } catch (err) {
+            console.error('Failed to copy text: ', err);
+            this.showToast('Failed to copy. Please copy manually. ⚠️');
         }
     }
 
