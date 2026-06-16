@@ -759,7 +759,11 @@ class App {
         this.el.captionsContainer.style.display = 'flex';
         this.el.captionsContainer.innerHTML = '';
 
+        // Optimization: Fetch saved IDs once to avoid repeated localStorage parsing
+        const savedIds = new Set(JSON.parse(localStorage.getItem('reelcraft_saved') || '[]'));
+
         captions.forEach((caption, index) => {
+            const isSaved = savedIds.has(caption.id);
             const card = document.createElement('div');
             card.className = 'caption-card';
             card.style.animationDelay = `${index * 0.1}s`;
@@ -773,8 +777,8 @@ class App {
                                 <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
                             </svg>
                         </button>
-                        <button class="btn-save ${this.isSaved(caption.id) ? 'saved' : ''}" data-id="${caption.id}" title="Save caption">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="${this.isSaved(caption.id) ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
+                        <button class="btn-save ${isSaved ? 'saved' : ''}" data-id="${caption.id}" title="Save caption">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
                                 <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
                             </svg>
                         </button>
